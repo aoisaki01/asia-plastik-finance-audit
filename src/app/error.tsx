@@ -1,0 +1,57 @@
+"use client";
+
+import React, { useEffect } from "react";
+import Link from "next/link";
+import { AlertTriangle, RefreshCw, Home } from "lucide-react";
+
+export default function GlobalErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    console.error("Application runtime error caught by boundary:", error);
+  }, [error]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+      <div className="max-w-md w-full rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg animate-scale-in">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-amber-500/20 mb-5">
+          <AlertTriangle className="h-7 w-7" />
+        </div>
+        <h1 className="text-lg font-bold text-slate-900 mb-2">
+          Halaman Mengalami Kendala Sementara
+        </h1>
+        <p className="text-xs text-slate-500 leading-relaxed mb-6">
+          Koneksi ke server terputus sesaat saat pembaruan sistem sedang berlangsung. Silakan muat ulang halaman untuk memuat versi terbaru aplikasi.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.location.reload();
+              } else {
+                reset();
+              }
+            }}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 transition active:scale-[0.98]"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Muat Ulang Halaman</span>
+          </button>
+          <Link
+            href="/"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition active:scale-[0.98]"
+          >
+            <Home className="h-3.5 w-3.5 text-slate-400" />
+            <span>Dashboard</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

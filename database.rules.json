@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "authorized_users": {
+      ".read": "auth != null && auth.token.email_verified == true",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'carlossusanto89@gmail.com' || root.child('authorized_users').child(auth.token.email.replace('.', ',')).child('role').val() == 'Owner')"
+    },
+    "finance_data": {
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'carlossusanto89@gmail.com' || root.child('authorized_users').child(auth.token.email.replace('.', ',')).child('active').val() == true)",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'carlossusanto89@gmail.com' || root.child('authorized_users').child(auth.token.email.replace('.', ',')).child('active').val() == true)"
+    }
+  }
+}

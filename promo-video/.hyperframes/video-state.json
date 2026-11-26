@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "historyId": "8118e704-d043-47f8-8828-5e0737096115",
+  "currentRevision": "3b648047-7ffa-4bfe-9e8c-212d4c1b80ba",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a",
+      "content": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\26\\268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a"
+    },
+    "CLAUDE.md": {
+      "hash": "268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a",
+      "content": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\26\\268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "a7d57d62ce4d09ae21d5614cde2e4da17d4df150cb88aa919f752feb84821a7a",
+      "content": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\a7\\a7d57d62ce4d09ae21d5614cde2e4da17d4df150cb88aa919f752feb84821a7a"
+    },
+    "meta.json": {
+      "hash": "d0e196738195118e1a6ea780a3c5f2fb57872fc9bbd4c834b3bfdb5ae228a46a",
+      "content": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\d0\\d0e196738195118e1a6ea780a3c5f2fb57872fc9bbd4c834b3bfdb5ae228a46a"
+    },
+    "package.json": {
+      "hash": "4bfc7f517c507a5bee0a6a2b76842981ee0a5dfcd0455e655bb5ab4f0e99903a",
+      "content": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\4b\\4bfc7f517c507a5bee0a6a2b76842981ee0a5dfcd0455e655bb5ab4f0e99903a"
+    }
+  },
+  "revisions": {
+    "22fa2637-756c-4ff1-a252-1c1de3883d2a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1794781411799,
+      "endedAt": 1794781411821,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\10\\102f9253d8f6eb936879ae6a87ee6617750327248f7eea39325caceff9925b4c",
+          "after": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\91\\919c3a91b2c2a5d011729f97b369d252ff6bf62805da5aad42f6a28b00356bea"
+        }
+      }
+    },
+    "3b648047-7ffa-4bfe-9e8c-212d4c1b80ba": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1794781499738,
+      "endedAt": 1794781499742,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\91\\919c3a91b2c2a5d011729f97b369d252ff6bf62805da5aad42f6a28b00356bea",
+          "after": "C:\\Users\\Carlos\\.cache\\hyperframes\\history\\8118e704-d043-47f8-8828-5e0737096115\\blobs\\a7\\a7d57d62ce4d09ae21d5614cde2e4da17d4df150cb88aa919f752feb84821a7a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "b006a82d-a4c4-458f-8409-5f95776bd053"
+    },
+    "revisions": {
+      "22fa2637-756c-4ff1-a252-1c1de3883d2a": [
+        {
+          "id": "291365f3-b0a4-4d32-a97a-df533767984e",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1794781421143,
+          "contentHash": "018f94702f2ebbe90bb115ea8c049c539d7127165e6108b94d65471e6d233f68",
+          "revision": "22fa2637-756c-4ff1-a252-1c1de3883d2a",
+          "inputFingerprint": "d1fab60b080ede057bfc423c080f83db2503e6dda716f7506fceda09e1228e56",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "31315b1b-7021-430d-87ec-6c4548ddd498"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "b006a82d-a4c4-458f-8409-5f95776bd053",
+        "scope": "project",
+        "report": "C:\\Users\\Carlos\\Desktop\\finance\\promo-video\\.hyperframes\\artifacts\\checks\\b006a82d-a4c4-458f-8409-5f95776bd053.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1794781129901,
+        "contentHash": "d25f35a6000915b530751ecf28a21b9d29f2550a0d820d247744e882ff563591",
+        "revision": null,
+        "inputFingerprint": "90153074093656137a353052d4a6f0355c41f94a39f5fe4f028f634518123ee3",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "31315b1b-7021-430d-87ec-6c4548ddd498",
+      "completedAt": 1794781525264,
+      "output": "C:\\Users\\Carlos\\Desktop\\finance\\promo-video\\asia-plastik-finance-promo.mp4",
+      "status": "completed",
+      "revision": "3b648047-7ffa-4bfe-9e8c-212d4c1b80ba"
+    },
+    "retainedRevisions": [
+      "3b648047-7ffa-4bfe-9e8c-212d4c1b80ba"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

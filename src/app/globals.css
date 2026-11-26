@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-tinted: #ebf3fc;
+  --surface-subtle: #f8fbff;
+  --border: #dce7f5;
+  --border-strong: #b8d0ec;
+  --ink: #0b192c;
+  --ink-secondary: #334760;
+  --ink-muted: #475e78;
+  --sky-accent: #0284c7;
+  --sky-deep: #0369a1;
+  --sky-soft: #e0f2fe;
+  --sky-chart: #38bdf8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin light-blue scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f8fd;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3d8f0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94b8e2;
+}
+
+/* Custom Range Slider Thumb for Scrubber Line */
+.range-slider-thumb {
+  pointer-events: none;
+}
+.range-slider-thumb::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+  cursor: grab;
+  pointer-events: auto;
+  transition: transform 0.12s ease;
+}
+.range-slider-thumb::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #1d4ed8;
+}
+.range-slider-thumb::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.25);
+}
+.range-slider-thumb::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+  cursor: grab;
+  pointer-events: auto;
+}

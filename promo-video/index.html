@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Asia Plastik Finance - Web UI Showcase</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --canvas: #f1f5f9;
+        --surface: #ffffff;
+        --surface-subtle: #f8fbff;
+        --border: #cbd5e1;
+        --border-subtle: #e2e8f0;
+        --ink-primary: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #475569;
+        --brand-blue: #0c4f7a;
+        --blue-primary: #1d4ed8;
+        --blue-soft: #eff6ff;
+        --emerald: #047857;
+        --emerald-soft: #ecfdf5;
+        --amber: #b45309;
+        --amber-soft: #fffbeb;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #e2e8f0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink-primary);
+      }
+      #root {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 0%, #ffffff 0%, #cbd5e1 100%);
+      }
+
+      /* Outer Browser Window Mockup */
+      .browser-window {
+        width: 1800px;
+        height: 1000px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Window Titlebar */
+      .window-header {
+        height: 48px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+      .window-controls {
+        display: flex;
+        gap: 8px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .dot-red { background: #ef4444; }
+      .dot-yellow { background: #f59e0b; }
+      .dot-green { background: #10b981; }
+
+      .address-bar {
+        flex: 1;
+        max-width: 600px;
+        margin: 0 auto;
+        height: 30px;
+        background: #f1f5f9;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: var(--ink-secondary);
+        font-weight: 600;
+        gap: 8px;
+        border: 1px solid var(--border);
+      }
+      .lock-icon {
+        color: #047857;
+        font-size: 12px;
+      }
+
+      /* Main App Layout */
+      .app-container {
+        flex: 1;
+        display: flex;
+        overflow: hidden;
+        background: var(--surface-subtle);
+      }
+
+      /* Left Sidebar (Exact from finance/src/components/AppShell.tsx) */
+      .sidebar {
+        width: 270px;
+        background: #ffffff;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        padding: 24px 16px;
+        flex-shrink: 0;
+      }
+      .brand-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 8px;
+        margin-bottom: 28px;
+      }
+      .brand-logo-box {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--brand-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(12, 79, 122, 0.25);
+      }
+      .brand-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink-primary);
+        line-height: 1.1;
+      }
+      .brand-sub {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--ink-secondary);
+      }
+
+      .nav-group-label {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-secondary);
+        padding: 0 10px;
+        margin: 14px 0 6px 0;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        position: relative;
+        transition: all 0.2s;
+      }
+      .nav-item.active {
+        background: #f1f5f9;
+        color: var(--ink-primary);
+        font-weight: 700;
+      }
+      .nav-item.active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 25%;
+        bottom: 25%;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: var(--blue-primary);
+      }
+      .nav-icon {
+        font-size: 16px;
+      }
+
+      /* Content Stage */
+      .main-stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Top App Header */
+      .app-header {
+        height: 64px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        flex-shrink: 0;
+      }
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 16px;
+        width: 380px;
+        font-size: 13px;
+        color: var(--ink-secondary);
+      }
+      .search-kbd {
+        margin-left: auto;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .entity-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--blue-soft);
+        border: 1px solid #93c5fd;
+        color: #1e3a8a;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .period-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+      .btn-primary {
+        background: var(--brand-blue);
+        color: #ffffff;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(12, 79, 122, 0.2);
+      }
+      .user-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #0f172a;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* View Canvas (Slides) */
+      .view-canvas {
+        flex: 1;
+        position: relative;
+        padding: 32px;
+        overflow: hidden;
+      }
+      .view-slide {
+        position: absolute;
+        inset: 32px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Slide 1: Executive KPI Cards & Cashflow */
+      .page-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+      .page-heading {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--ink-primary);
+        letter-spacing: -0.02em;
+      }
+      .page-subheading {
+        font-size: 13px;
+        color: var(--ink-secondary);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .kpi-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      .kpi-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .kpi-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .kpi-badge {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+      .kpi-title {
+        font-size: 13px;
+        color: var(--ink-secondary);
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .kpi-value {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--ink-primary);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+      .kpi-foot {
+        font-size: 12px;
+        color: var(--ink-secondary);
+        font-weight: 500;
+      }
+
+      /* Chart & Table Split Row */
+      .split-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+        flex: 1;
+      }
+      .white-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      .card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink-primary);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* Clean Data Table */
+      .app-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .app-table th {
+        text-align: left;
+        padding: 10px 12px;
+        background: #f1f5f9;
+        color: var(--ink-primary);
+        font-weight: 700;
+        border-bottom: 1px solid var(--border);
+      }
+      .app-table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+        color: var(--ink-primary);
+        font-weight: 600;
+      }
+      .badge-success {
+        background: var(--emerald-soft);
+        color: #065f46;
+        border: 1px solid #6ee7b7;
+        padding: 3px 8px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .badge-warning {
+        background: var(--amber-soft);
+        color: #92400e;
+        border: 1px solid #fcd34d;
+        padding: 3px 8px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      /* Slide 2: Resin Inventory & Work Orders */
+      .resin-stock-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .stock-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+      }
+      .stock-bar-bg {
+        height: 6px;
+        width: 100%;
+        background: #f1f5f9;
+        border-radius: 9999px;
+        margin-top: 14px;
+        overflow: hidden;
+      }
+      .stock-bar-fill {
+        height: 100%;
+        border-radius: 9999px;
+      }
+
+      /* Slide 3: AI Assistant Chat Overlay */
+      .ai-chat-dock {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        bottom: 20px;
+        width: 480px;
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        box-shadow: -10px 20px 50px rgba(15, 23, 42, 0.16);
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        z-index: 40;
+      }
+      .ai-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 20px;
+      }
+      .ai-bubble {
+        padding: 14px 18px;
+        border-radius: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+      .ai-bubble.user {
+        background: #f1f5f9;
+        color: var(--ink-primary);
+        margin-left: 20px;
+        border-bottom-right-radius: 4px;
+        font-weight: 600;
+      }
+      .ai-bubble.bot {
+        background: var(--blue-soft);
+        color: #1e3a8a;
+        border: 1px solid #93c5fd;
+        margin-right: 20px;
+        border-bottom-left-radius: 4px;
+        font-weight: 500;
+      }
+
+      /* Slide 4: Outro Splash */
+      .outro-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+      }
+      .outro-logo-box {
+        width: 80px;
+        height: 80px;
+        border-radius: 24px;
+        background: var(--brand-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(12, 79, 122, 0.3);
+        margin-bottom: 24px;
+      }
+      .outro-title {
+        font-size: 46px;
+        font-weight: 800;
+        color: var(--ink-primary);
+        letter-spacing: -0.03em;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .outro-sub {
+        font-size: 20px;
+        color: var(--ink-secondary);
+        max-width: 700px;
+        text-align: center;
+        line-height: 1.5;
+        margin-bottom: 32px;
+      }
+      .outro-badges {
+        display: flex;
+        gap: 16px;
+      }
+      .outro-badge-item {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--brand-blue);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Realistic Chrome Browser Mockup -->
+      <div class="browser-window" data-layout-ignore="true">
+        <!-- Titlebar -->
+        <div class="window-header">
+          <div class="window-controls">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <div class="address-bar">
+            <span class="lock-icon">🔒</span>
+            <span>https://finance.asiaplastik.com</span>
+          </div>
+          <div style="font-size: 12px; color: var(--ink-secondary); font-weight: 700;">Next.js 15 · Production</div>
+        </div>
+
+        <!-- Inner Application -->
+        <div class="app-container">
+          <!-- Sidebar -->
+          <div class="sidebar">
+            <div class="brand-header">
+              <div class="brand-logo-box">
+                <!-- Official Asia Plastik Mark SVG -->
+                <svg viewBox="130 130 294 294" fill="none" style="width: 24px; height: 24px;">
+                  <g fill="#FFFFFF">
+                    <rect x="261" y="140" width="32" height="274" rx="16" />
+                    <path d="M 307.00 262.54 L 307.00 298.28 A 75.5 75.5 0 1 0 293.00 167.65 L 293.00 219.57 A 45.0 45.0 0 1 1 307.00 262.54 Z" />
+                    <path d="M 247.00 235.46 L 247.00 199.72 A 75.5 75.5 0 1 0 261.00 330.35 L 261.00 278.43 A 45.0 45.0 0 1 1 247.00 235.46 Z" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <div class="brand-title">Asia Plastik</div>
+                <div class="brand-sub">FINANCE</div>
+              </div>
+            </div>
+
+            <div class="nav-group-label">MENU</div>
+            <div id="nav-dash" class="nav-item active"><span class="nav-icon">📊</span> Dashboard</div>
+            <div id="nav-ai" class="nav-item"><span class="nav-icon">🤖</span> AI Asisten</div>
+            <div id="nav-bank" class="nav-item"><span class="nav-icon">🏦</span> Kas & Bank</div>
+            <div id="nav-rekon" class="nav-item"><span class="nav-icon">🔄</span> Rekonsiliasi</div>
+            <div id="nav-laporan" class="nav-item"><span class="nav-icon">📈</span> Laporan Keuangan</div>
+
+            <div class="nav-group-label">MANAGEMENT</div>
+            <div id="nav-sales" class="nav-item"><span class="nav-icon">🧾</span> Invoices & Penjualan</div>
+            <div id="nav-inv" class="nav-item"><span class="nav-icon">📦</span> Inventori & Gudang</div>
+            <div id="nav-tax" class="nav-item"><span class="nav-icon">🏛️</span> Pajak & Coretax</div>
+
+            <div class="nav-group-label">SYSTEM</div>
+            <div class="nav-item"><span class="nav-icon">📖</span> Akuntansi & CoA</div>
+            <div class="nav-item"><span class="nav-icon">⚙️</span> Settings & Akses</div>
+          </div>
+
+          <!-- Main View Canvas -->
+          <div class="main-stage">
+            <!-- App Top Header -->
+            <div class="app-header">
+              <div class="search-box">
+                <span>🔍</span>
+                <span>Cari menu, faktur, resin, vendor, atau akun CoA...</span>
+                <span class="search-kbd">Ctrl K</span>
+              </div>
+              <div class="header-actions">
+                <div class="entity-pill">
+                  <span>🏭 PT Asia Plastik Mandiri</span>
+                </div>
+                <div class="period-pill">
+                  <span>📅 Nov 2026</span>
+                </div>
+                <div class="btn-primary">
+                  <span>+</span>
+                  <span>Buat Transaksi</span>
+                </div>
+                <div class="user-avatar">CS</div>
+              </div>
+            </div>
+
+            <!-- View Canvas Container -->
+            <div class="view-canvas">
+              <!-- ================= SCENE 1: EXECUTIVE DASHBOARD (0s - 4.8s) ================= -->
+              <div id="scene1" class="view-slide clip" data-start="0" data-duration="4.8" data-track-index="0">
+                <div class="page-title-row">
+                  <div>
+                    <h1 class="page-heading">Financial Overview & Cashflow</h1>
+                    <div class="page-subheading">Pemantauan likuiditas operasional dan indikator kinerja pabrik secara real-time.</div>
+                  </div>
+                </div>
+
+                <div class="kpi-grid" id="s1-kpi">
+                  <!-- Card 1 -->
+                  <div class="kpi-card">
+                    <div class="kpi-header">
+                      <div class="kpi-icon-wrap" style="background: #e0f2fe; color: #0369a1;">🏦</div>
+                      <span class="kpi-badge" style="background: #ecfdf5; color: #065f46;">+12.4% MoM</span>
+                    </div>
+                    <div class="kpi-title">Total Saldo Kas & Bank</div>
+                    <div class="kpi-value">Rp 4.850.250.000</div>
+                    <div class="kpi-foot">Rekonsiliasi BCA, Mandiri & BNI Lunas</div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="kpi-card">
+                    <div class="kpi-header">
+                      <div class="kpi-icon-wrap" style="background: #fef3c7; color: #b45309;">🧾</div>
+                      <span class="kpi-badge" style="background: #eff6ff; color: #1e40af;">88% Lancar</span>
+                    </div>
+                    <div class="kpi-title">Piutang Usaha (AR)</div>
+                    <div class="kpi-value">Rp 1.240.500.000</div>
+                    <div class="kpi-foot">Termin Penjualan Net 14 & Net 30</div>
+                  </div>
+
+                  <!-- Card 3 -->
+                  <div class="kpi-card">
+                    <div class="kpi-header">
+                      <div class="kpi-icon-wrap" style="background: #fee2e2; color: #b91c1c;">💳</div>
+                      <span class="kpi-badge" style="background: #fef2f2; color: #991b1b;">12 Faktur</span>
+                    </div>
+                    <div class="kpi-title">Utang Pembelian (AP)</div>
+                    <div class="kpi-value">Rp 680.120.000</div>
+                    <div class="kpi-foot">Tagihan Vendor Bahan Baku Resin</div>
+                  </div>
+
+                  <!-- Card 4 -->
+                  <div class="kpi-card">
+                    <div class="kpi-header">
+                      <div class="kpi-icon-wrap" style="background: #dcfce7; color: #15803d;">📈</div>
+                      <span class="kpi-badge" style="background: #ecfdf5; color: #065f46;">Margin 18.2%</span>
+                    </div>
+                    <div class="kpi-title">Laba Bersih Berjalan</div>
+                    <div class="kpi-value">Rp 890.340.000</div>
+                    <div class="kpi-foot">Akuntansi Standar SAK Manufaktur</div>
+                  </div>
+                </div>
+
+                <div class="split-grid" id="s1-bottom">
+                  <!-- Interactive Chart -->
+                  <div class="white-card">
+                    <div class="card-title">
+                      <span>Tren Arus Kas Masuk vs Keluar (Nov 2026)</span>
+                      <span style="font-size: 12px; color: #065f46; font-weight: 800;">● Surplus Kas</span>
+                    </div>
+                    <div style="flex: 1; height: 160px; width: 100%;">
+                      <svg viewBox="0 0 700 160" style="width: 100%; height: 100%;">
+                        <defs>
+                          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.0" />
+                          </linearGradient>
+                        </defs>
+                        <!-- Grid lines -->
+                        <line x1="20" y1="30" x2="680" y2="30" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+                        <line x1="20" y1="75" x2="680" y2="75" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+                        <line x1="20" y1="120" x2="680" y2="120" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+                        
+                        <!-- Area -->
+                        <path id="s1-chart-area" d="M 40 120 Q 180 30, 360 80 T 660 35 L 660 150 L 40 150 Z" fill="url(#chartGrad)" />
+                        <!-- Line -->
+                        <path id="s1-chart-line" d="M 40 120 Q 180 30, 360 80 T 660 35" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" />
+                        
+                        <!-- Dots -->
+                        <circle cx="40" cy="120" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="3" />
+                        <circle cx="360" cy="80" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="3" />
+                        <circle cx="660" cy="35" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="3" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Quick Transactions Table -->
+                  <div class="white-card">
+                    <div class="card-title">
+                      <span>Faktur Penjualan Terbaru</span>
+                      <span style="font-size: 12px; color: var(--blue-primary); font-weight: 800;">Lihat Semua →</span>
+                    </div>
+                    <table class="app-table">
+                      <thead>
+                        <tr>
+                          <th>No Faktur</th>
+                          <th>Pelanggan</th>
+                          <th>Total</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td style="font-weight: 700;">INV/2026/1102</td>
+                          <td>PT Indofood Makmur</td>
+                          <td>Rp 340.000.000</td>
+                          <td><span class="badge-success">Lunas</span></td>
+                        </tr>
+                        <tr>
+                          <td style="font-weight: 700;">INV/2026/1101</td>
+                          <td>CV Sumber Plastik</td>
+                          <td>Rp 185.500.000</td>
+                          <td><span class="badge-success">Lunas</span></td>
+                        </tr>
+                        <tr>
+                          <td style="font-weight: 700;">INV/2026/1098</td>
+                          <td>PT Mayora Indah</td>
+                          <td>Rp 420.000.000</td>
+                          <td><span class="badge-warning">Tempo 14 Hari</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================= SCENE 2: RESIN INVENTORY & WORK ORDERS (4.8s - 9.4s) ================= -->
+              <div id="scene2" class="view-slide clip" data-start="4.8" data-duration="4.6" data-track-index="0">
+                <div class="page-title-row">
+                  <div>
+                    <h1 class="page-heading">Multi-Gudang & Perintah Kerja (WO)</h1>
+                    <div class="page-subheading">Alokasi stok bahan baku resin plastik & tracking output mesin pabrik.</div>
+                  </div>
+                </div>
+
+                <div class="resin-stock-grid" id="s2-stocks">
+                  <div class="stock-card">
+                    <div class="kpi-header">
+                      <span style="font-size: 13px; font-weight: 700; color: var(--ink-secondary);">Gudang Utama Jakarta</span>
+                      <span class="badge-success">Stok Aman</span>
+                    </div>
+                    <div style="font-size: 18px; font-weight: 800; color: var(--ink-primary); margin-bottom: 2px;">Resin HDPE Film Grade</div>
+                    <div style="font-size: 26px; font-weight: 800; color: var(--brand-blue);">45.200 Kg</div>
+                    <div class="stock-bar-bg">
+                      <div class="stock-bar-fill" style="width: 82%; background: #047857;"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--ink-secondary); margin-top: 8px; font-weight: 600;">Kapasitas: 55.000 Kg · 1.808 Zak</div>
+                  </div>
+
+                  <div class="stock-card">
+                    <div class="kpi-header">
+                      <span style="font-size: 13px; font-weight: 700; color: var(--ink-secondary);">Gudang Surabaya</span>
+                      <span class="badge-success">Stok Aman</span>
+                    </div>
+                    <div style="font-size: 18px; font-weight: 800; color: var(--ink-primary); margin-bottom: 2px;">Resin LDPE Virgin Biji</div>
+                    <div style="font-size: 26px; font-weight: 800; color: var(--brand-blue);">28.500 Kg</div>
+                    <div class="stock-bar-bg">
+                      <div class="stock-bar-fill" style="width: 71%; background: #0284c7;"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--ink-secondary); margin-top: 8px; font-weight: 600;">Kapasitas: 40.000 Kg · 1.140 Zak</div>
+                  </div>
+
+                  <div class="stock-card">
+                    <div class="kpi-header">
+                      <span style="font-size: 13px; font-weight: 700; color: var(--ink-secondary);">Gudang Bandung</span>
+                      <span class="badge-warning">Perlu Restock</span>
+                    </div>
+                    <div style="font-size: 18px; font-weight: 800; color: var(--ink-primary); margin-bottom: 2px;">Resin PP Woven Bag</div>
+                    <div style="font-size: 26px; font-weight: 800; color: #92400e;">12.400 Kg</div>
+                    <div class="stock-bar-bg">
+                      <div class="stock-bar-fill" style="width: 38%; background: #d97706;"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--ink-secondary); margin-top: 8px; font-weight: 600;">Di bawah batas minimum 15.000 Kg</div>
+                  </div>
+                </div>
+
+                <div class="white-card" id="s2-table">
+                  <div class="card-title">
+                    <span>Jadwal Perintah Kerja Produksi (Work Orders) Mesin Extruder</span>
+                    <span style="font-size: 12px; color: var(--brand-blue); font-weight: 800;">Live Feed Mesin 🟢</span>
+                  </div>
+                  <table class="app-table">
+                    <thead>
+                      <tr>
+                        <th>No Work Order</th>
+                        <th>Produk Jadi</th>
+                        <th>Mesin Produksi</th>
+                        <th>Target vs Realisasi</th>
+                        <th>Progress</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="font-weight: 700;">WO-2026-089</td>
+                        <td>Rol Plastik HDPE 0.03mm x 120cm</td>
+                        <td>Extruder Line #01 (Chyi Yang)</td>
+                        <td>10.000 Kg / 8.450 Kg</td>
+                        <td style="width: 200px;">
+                          <div class="stock-bar-bg" style="margin: 0;">
+                            <div class="stock-bar-fill" style="width: 84%; background: #047857;"></div>
+                          </div>
+                        </td>
+                        <td><span class="badge-success">Berjalan (84%)</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight: 700;">WO-2026-090</td>
+                        <td>Kantong Sampah Roll Bio-Degradable</td>
+                        <td>Cutting & Sealing Line #03</td>
+                        <td>5.000 Pack / 4.600 Pack</td>
+                        <td>
+                          <div class="stock-bar-bg" style="margin: 0;">
+                            <div class="stock-bar-fill" style="width: 92%; background: #047857;"></div>
+                          </div>
+                        </td>
+                        <td><span class="badge-success">Tahap Akhir (92%)</span></td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight: 700;">WO-2026-091</td>
+                        <td>Plastik Shrink Film LDPE Bening</td>
+                        <td>Blown Film Line #02</td>
+                        <td>8.000 Kg / 2.100 Kg</td>
+                        <td>
+                          <div class="stock-bar-bg" style="margin: 0;">
+                            <div class="stock-bar-fill" style="width: 26%; background: #0284c7;"></div>
+                          </div>
+                        </td>
+                        <td><span class="badge-warning">Tahap Awal (26%)</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- ================= SCENE 3: RECONCILIATION & CORETAX (9.4s - 13.8s) ================= -->
+              <div id="scene3" class="view-slide clip" data-start="9.4" data-duration="4.4" data-track-index="0">
+                <div class="page-title-row">
+                  <div>
+                    <h1 class="page-heading">Rekonsiliasi Bank & Kepatuhan Coretax</h1>
+                    <div class="page-subheading">Pencocokan rekening koran otomatis & kepatuhan perpajakan e-Faktur terintegrasi.</div>
+                  </div>
+                </div>
+
+                <div class="split-grid" id="s3-content" style="grid-template-columns: 1fr 1fr;">
+                  <!-- Bank Reconciliation Card -->
+                  <div class="white-card">
+                    <div class="card-title">
+                      <span>Pencocokan Rekening Koran Bank BCA</span>
+                      <span class="badge-success">100% Reconciled ✓</span>
+                    </div>
+                    <div style="display: flex; gap: 16px; margin-bottom: 20px;">
+                      <div style="flex: 1; padding: 14px; background: #f8fbff; border: 1px solid var(--border); border-radius: 10px;">
+                        <div style="font-size: 12px; color: var(--ink-secondary); font-weight: 700;">Saldo Rekening Koran</div>
+                        <div style="font-size: 20px; font-weight: 800; color: var(--ink-primary); margin-top: 4px;">Rp 2.840.500.000</div>
+                      </div>
+                      <div style="flex: 1; padding: 14px; background: #f8fbff; border: 1px solid var(--border); border-radius: 10px;">
+                        <div style="font-size: 12px; color: var(--ink-secondary); font-weight: 700;">Saldo Buku Besar</div>
+                        <div style="font-size: 20px; font-weight: 800; color: #047857; margin-top: 4px;">Rp 2.840.500.000</div>
+                      </div>
+                    </div>
+                    <div style="font-size: 13px; color: var(--ink-secondary); line-height: 1.6; font-weight: 600;">
+                      ✓ Seluruh 48 transaksi mutasi terverifikasi tanpa selisih.<br />
+                      ✓ Dilengkapi Mode Sandbox Virtual untuk simulasi transaksi.
+                    </div>
+                  </div>
+
+                  <!-- Coretax DJP Module -->
+                  <div class="white-card">
+                    <div class="card-title">
+                      <span>Perpajakan & Skema Coretax DJP</span>
+                      <span class="badge-success">Coretax Ready 🇮🇩</span>
+                    </div>
+                    <table class="app-table">
+                      <thead>
+                        <tr>
+                          <th>Jenis Pajak</th>
+                          <th>Dasar Pengenaan</th>
+                          <th>PPh / PPN Terutang</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td style="font-weight: 700;">PPN Keluaran 11%</td>
+                          <td>Rp 1.850.000.000</td>
+                          <td style="color: #1e40af; font-weight: 800;">Rp 203.500.000</td>
+                        </tr>
+                        <tr>
+                          <td style="font-weight: 700;">PPN Masukan (Resin)</td>
+                          <td>Rp 1.120.000.000</td>
+                          <td style="color: #047857; font-weight: 800;">Rp 123.200.000</td>
+                        </tr>
+                        <tr>
+                          <td style="font-weight: 700;">PPh Pasal 21 Karyawan</td>
+                          <td>42 Karyawan Pabrik</td>
+                          <td style="color: var(--ink-primary); font-weight: 800;">Rp 14.850.000</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================= SCENE 4: AI COPILOT & OUTRO (13.8s - 18.0s) ================= -->
+              <div id="scene4" class="view-slide clip" data-start="13.8" data-duration="4.2" data-track-index="0">
+                <!-- AI Copilot Floating Drawer -->
+                <div class="ai-chat-dock" id="s4-dock">
+                  <div class="ai-header">
+                    <div style="width: 34px; height: 34px; border-radius: 10px; background: var(--brand-blue); display: flex; align-items: center; justify-content: center; color: white;">
+                      🤖
+                    </div>
+                    <div>
+                      <div style="font-size: 14px; font-weight: 700; color: var(--ink-primary);">Asia Plastik AI Copilot</div>
+                      <div style="font-size: 12px; color: #047857; font-weight: 700;">Model Context Protocol (MCP) Live</div>
+                    </div>
+                  </div>
+
+                  <div class="ai-bubble user" id="s4-user-bubble">
+                    "Tampilkan ringkasan likuiditas kas & status ketersediaan resin HDPE hari ini."
+                  </div>
+
+                  <div class="ai-bubble bot" id="s4-bot-bubble">
+                    <strong>Asia Plastik AI:</strong> Saldo kas & bank sehat di <strong>Rp 4,85 M</strong> (Surplus). Stok Resin HDPE aman di <strong>45.200 Kg</strong> (Gudang Jakarta). Semua faktur piutang tempo minggu ini terkontrol lancar.
+                  </div>
+                </div>
+
+                <!-- Final Full Screen Outro Card -->
+                <div class="outro-overlay" id="s4-outro">
+                  <div class="outro-logo-box">
+                    <svg viewBox="130 130 294 294" fill="none" style="width: 52px; height: 52px;">
+                      <g fill="#FFFFFF">
+                        <rect x="261" y="140" width="32" height="274" rx="16" />
+                        <path d="M 307.00 262.54 L 307.00 298.28 A 75.5 75.5 0 1 0 293.00 167.65 L 293.00 219.57 A 45.0 45.0 0 1 1 307.00 262.54 Z" />
+                        <path d="M 247.00 235.46 L 247.00 199.72 A 75.5 75.5 0 1 0 261.00 330.35 L 261.00 278.43 A 45.0 45.0 0 1 1 247.00 235.46 Z" />
+                      </g>
+                    </svg>
+                  </div>
+                  <h1 class="outro-title">Asia Plastik Finance & ERP Ledger</h1>
+                  <p class="outro-sub">
+                    Sistem Manajemen Keuangan, Akuntansi & Operasional Pabrik Manufaktur Plastik Terintegrasi.
+                  </p>
+                  <div class="outro-badges">
+                    <div class="outro-badge-item">⚡ Next.js 15 App Router</div>
+                    <div class="outro-badge-item">🔥 Firebase Realtime DB</div>
+                    <div class="outro-badge-item">🤖 Model Context Protocol (MCP)</div>
+                    <div class="outro-badge-item" style="background: var(--brand-blue); color: #ffffff;">🟢 Production Ready</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Sidebar item switches
+      function setNavActive(navId) {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        const el = document.getElementById(navId);
+        if (el) el.classList.add('active');
+      }
+
+      // ================= SCENE 1 (0.0s - 4.8s): Executive Dashboard =================
+      tl.call(() => setNavActive('nav-dash'), null, 0);
+
+      tl.fromTo("#s1-kpi .kpi-card", 
+        { opacity: 0, y: 30, scale: 0.96 }, 
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 
+        0.2
+      );
+
+      tl.fromTo("#s1-bottom", 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 
+        0.7
+      );
+
+      // Animate line chart stroke
+      tl.fromTo("#s1-chart-line", 
+        { strokeDasharray: 800, strokeDashoffset: 800 }, 
+        { strokeDashoffset: 0, duration: 1.6, ease: "power2.out" }, 
+        0.9
+      );
+      tl.fromTo("#s1-chart-area", 
+        { opacity: 0 }, 
+        { opacity: 1, duration: 1.0, ease: "power2.out" }, 
+        1.5
+      );
+
+      // Exit Scene 1
+      tl.to("#scene1", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 4.45);
+
+      // ================= SCENE 2 (4.8s - 9.4s): Resin Inventory & WO =================
+      tl.call(() => setNavActive('nav-inv'), null, 4.8);
+
+      tl.fromTo("#scene2", 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 
+        4.8
+      );
+
+      tl.fromTo("#s2-stocks .stock-card", 
+        { opacity: 0, y: 30 }, 
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" }, 
+        5.0
+      );
+
+      tl.fromTo("#s2-table", 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 
+        5.5
+      );
+
+      // Exit Scene 2
+      tl.to("#scene2", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 9.05);
+
+      // ================= SCENE 3 (9.4s - 13.8s): Reconciliation & Coretax =================
+      tl.call(() => setNavActive('nav-rekon'), null, 9.4);
+
+      tl.fromTo("#scene3", 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 
+        9.4
+      );
+
+      tl.fromTo("#s3-content .white-card", 
+        { opacity: 0, scale: 0.96, y: 20 }, 
+        { opacity: 1, scale: 1, y: 0, duration: 0.5, stagger: 0.15, ease: "power3.out" }, 
+        9.7
+      );
+
+      // Exit Scene 3
+      tl.to("#scene3", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 13.45);
+
+      // ================= SCENE 4 (13.8s - 18.0s): AI MCP & Outro =================
+      tl.call(() => setNavActive('nav-ai'), null, 13.8);
+
+      tl.fromTo("#scene4", 
+        { opacity: 0 }, 
+        { opacity: 1, duration: 0.3 }, 
+        13.8
+      );
+
+      // Dock slide in
+      tl.fromTo("#s4-dock", 
+        { x: 500, opacity: 0 }, 
+        { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 
+        13.9
+      );
+
+      tl.fromTo("#s4-user-bubble", 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 
+        14.3
+      );
+
+      tl.fromTo("#s4-bot-bubble", 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 
+        14.8
+      );
+
+      // Final Outro Overlay Reveals
+      tl.fromTo("#s4-outro", 
+        { opacity: 0, scale: 1.05 }, 
+        { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 
+        15.6
+      );
+
+      tl.fromTo(".outro-logo-box", 
+        { scale: 0, rotation: -10 }, 
+        { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.8)" }, 
+        15.8
+      );
+
+      tl.fromTo([".outro-title", ".outro-sub"], 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power3.out" }, 
+        16.1
+      );
+
+      tl.fromTo(".outro-badge-item", 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power3.out" }, 
+        16.4
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
